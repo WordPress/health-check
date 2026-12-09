@@ -165,7 +165,7 @@ class Health_Check_Files_Integrity extends Health_Check_Tool {
 	* @uses wp_die()
 	* @uses ABSPATH
 	*
-	* @param null|array $files
+	* @param false|array $files
 	*
 	* @return void
 	*/
@@ -173,7 +173,11 @@ class Health_Check_Files_Integrity extends Health_Check_Tool {
 		$filepath = ABSPATH;
 		$output   = '';
 
-		if ( empty( $files ) ) {
+		if ( false === $files ) {
+			$output .= '<div class="notice notice-warning inline"><p>';
+			$output .= esc_html__( 'Could not retrieve the WordPress checksums. File integrity could not be verified.', 'health-check' );
+			$output .= '</p></div>';
+		} elseif ( empty( $files ) ) {
 			$output .= '<div class="notice notice-success inline"><p>';
 			$output .= esc_html__( 'All files passed the check. Everything seems to be ok!', 'health-check' );
 			$output .= '</p></div>';
