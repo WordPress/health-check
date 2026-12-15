@@ -36,6 +36,10 @@ class Health_Check_Files_Integrity extends Health_Check_Tool {
 	public function run_files_integrity_check() {
 		check_ajax_referer( 'health-check-files-integrity-check' );
 
+		if ( ! current_user_can( 'view_site_health_checks' ) ) {
+			wp_send_json_error();
+		}
+
 		$checksums = $this->call_checksum_api();
 
 		$files = $this->parse_checksum_results( $checksums );
